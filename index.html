@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💖 A question for you...</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe0f0 0%, #ffd6e8 40%, #fce4ec 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Floating hearts background */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fh {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) scale(0.7); }
+      10%  { opacity: 0.9; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-110vh) scale(1.3); }
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 150, 190, 0.4);
+      border-radius: 28px;
+      padding: 3rem 3.5rem;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 40px rgba(232, 67, 147, 0.15);
+    }
+
+    .big-hearts {
+      font-size: 3.2rem;
+      letter-spacing: 0.3rem;
+      margin-bottom: 1.4rem;
+      animation: heartPulse 1.4s ease-in-out infinite;
+      display: block;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.14); }
+    }
+
+    .question {
+      font-size: 24px;
+      font-weight: 700;
+      color: #c2185b;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: #e57fa0;
+      margin-bottom: 2.2rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 60px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #e84393, #f06292);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 36px;
+      height: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 18px rgba(232, 67, 147, 0.35);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 24px rgba(232, 67, 147, 0.5);
+    }
+
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: #fff0f5;
+      color: #e57fa0;
+      border: 1.5px solid #f8bbd0;
+      border-radius: 14px;
+      padding: 0 24px;
+      height: 46px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      position: absolute;
+      right: 0;
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 0.18s ease;
+    }
+
+    /* Success screen */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .success-screen.visible { display: flex; }
+
+    .success-emoji {
+      font-size: 4.5rem;
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0) rotate(-15deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+    }
+
+    .success-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: #c2185b;
+      animation: fadeUp 0.5s 0.2s both;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: #e57fa0;
+      animation: fadeUp 0.5s 0.35s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts" id="fh-container"></div>
+
+  <div class="card" id="card">
+    <!-- Main question -->
+    <div id="main">
+      <span class="big-hearts">💗 💕 💖</span>
+      <div class="question">Hi Farelle Will you be my girlfriend? 💝</div>
+      <div class="sub">Think carefully… 💭✨</div>
+      <div class="btn-row" id="btn-row">
+        <button class="btn-yes" onclick="sayYes()">💖 Yes!</button>
+        <button class="btn-no" id="btn-no"
+                onmouseenter="runAway(event)"
+                ontouchstart="runAway(event)">No 😐</button>
+      </div>
+    </div>
+
+    <!-- Success screen -->
+    <div class="success-screen" id="success">
+      <div class="success-emoji">🥰</div>
+      <div class="success-title">Yay!! I'm so happy!! 💗</div>
+      <div class="success-sub">You just made my heart skip a beat 💕✨</div>
+    </div>
+  </div>
+
+  <script>
+    const hearts = ['💗','💕','💖','💓','💘','💝','❤️','🩷','💞'];
+    const container = document.getElementById('fh-container');
+
+    function spawnHeart() {
+      const el = document.createElement('span');
+      el.className = 'fh';
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      el.style.left   = (Math.random() * 92 + 4) + '%';
+      el.style.bottom = '-40px';
+      const dur = 5 + Math.random() * 5;
+      el.style.animationDuration = dur + 's';
+      el.style.fontSize = (18 + Math.random() * 20) + 'px';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000);
+    }
+
+    setInterval(spawnHeart, 550);
+    for (let i = 0; i < 8; i++) setTimeout(spawnHeart, i * 250);
+
+    /* --- Escape button --- */
+    const btnNo = document.getElementById('btn-no');
+    let escapeCount = 0;
+    let currentX = 0, currentY = 0;
+
+    function runAway(e) {
+      if (e.type === 'touchstart') e.preventDefault();
+      escapeCount++;
+
+      const card   = document.getElementById('card');
+      const cW     = card.offsetWidth;
+      const cH     = card.offsetHeight;
+      const bW     = btnNo.offsetWidth;
+      const bH     = btnNo.offsetHeight;
+
+      const maxDX  = cW * 0.6;
+      const maxDY  = cH * 0.55;
+
+      let nx = (Math.random() - 0.5) * 2 * maxDX;
+      let ny = (Math.random() - 0.5) * 2 * maxDY;
+
+      currentX = nx;
+      currentY = ny;
+      btnNo.style.transform = `translate(${nx}px, ${ny}px)`;
+
+      if (escapeCount === 3)  btnNo.textContent = 'Still no 🙈';
+      if (escapeCount === 6)  btnNo.textContent = 'Nope! 😅';
+      if (escapeCount === 9)  { btnNo.textContent = '…'; btnNo.style.opacity = '0.4'; }
+      if (escapeCount >= 12)  btnNo.style.display = 'none';
+    }
+
+    /* --- Yes button --- */
+    function sayYes() {
+      document.getElementById('main').style.display = 'none';
+      document.getElementById('success').classList.add('visible');
+      for (let i = 0; i < 25; i++) setTimeout(spawnHeart, i * 70);
+
+      const now = new Date();
+      const date = now.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      console.log('%c💖 Elle a dit OUI ! 💖', 'color: #e84393; font-size: 20px; font-weight: bold;');
+      console.log('%c📅 Date  : ' + date, 'color: #c2185b; font-size: 14px;');
+      console.log('%c🕐 Heure : ' + time, 'color: #c2185b; font-size: 14px;');
+      console.log('%c✨ Ce moment est maintenant gravé pour toujours. ✨', 'color: #f06292; font-size: 12px; font-style: italic;');
+    }
+  </script>
+</body>
+</html>
